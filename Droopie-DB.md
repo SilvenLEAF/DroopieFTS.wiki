@@ -13,4 +13,9 @@ CREATE TABLE hris.files
     content text,
     PRIMARY KEY (dropbox_file_id)
 );
+
+ALTER TABLE
+  hris.files
+ADD COLUMN
+  content_fts tsvector generated always as (to_tsvector('english', content)) stored;
 ```
